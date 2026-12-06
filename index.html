@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bursa Nilüfer Kayapa (6247 Ada 1 Parsel) — Kat Karşılığı & Yatırımcı Sunumu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #070b12;
+    color: #f1f5f9;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #0d1424 0%, #111c32 100%);
+    border-bottom: 1px solid #1e293b;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; color: #f8fafc; }
+  .brand-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: rgba(30, 41, 59, 0.85); border: 1px solid #334155; color: #cbd5e1;
+  }
+  .pill.gold { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+  .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .btn {
+    background: #1e293b; color: #f1f5f9; border: 1px solid #334155;
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+  }
+  .btn:hover { background: #334155; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+  .btn.primary:hover { background: #0369a1; }
+  .btn.pdf { background: #b45309; border-color: #f59e0b; color: #fffbeb; }
+  .btn.pdf:hover { background: #92400e; }
+  .btn.amber { background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 20px;
+    background: #0b101b; border-bottom: 1px solid #1e293b;
+  }
+  .tab {
+    padding: 7px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+    background: #131b2e; color: #cbd5e1; border: 1px solid #243049; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { background: #1e293b; color: #fff; }
+  .tab.active { background: #f59e0b; border-color: #fbbf24; color: #090d16; font-weight: 800; }
+  .tab.xray { border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; font-weight: 800; }
+  .tab.xray.active { background: #0284c7; border-color: #bae6fd; color: #ffffff; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 18px;
+    padding: 14px 20px;
+    align-items: center;
+    max-width: 1860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (max-width: 1120px) {
+    .workspace { grid-template-columns: 1fr; align-items: start; }
+  }
+  .stage-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.5);
+  }
+  .img-wrap, .xray-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1376 / 768;
+    max-height: calc(100vh - 155px);
+    background: #05080f;
+    overflow: hidden;
+  }
+  .img-wrap img, .xray-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .xray-stage {
+    user-select: none; -webkit-user-select: none; touch-action: none; cursor: ew-resize;
+  }
+  .xray-stage img { pointer-events: none; }
+  .xray-top { position: absolute; inset: 0; }
+  .float-btn {
+    position: absolute; top: 14px; right: 14px; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.65); z-index: 10;
+  }
+  .float-btn.sv { background: #f59e0b; color: #090d16; border: 2px solid #fde68a; }
+  .float-btn.sv:hover { background: #fbbf24; }
+  .float-btn.xr { background: #0284c7; color: #ffffff; border: 2px solid #bae6fd; }
+  .float-btn.xr:hover { background: #0369a1; }
+  .badge-left, .badge-right {
+    position: absolute; top: 14px; padding: 6px 12px; border-radius: 6px;
+    font-size: 12px; font-weight: 800; pointer-events: none; z-index: 5;
+  }
+  .badge-left { left: 14px; background: rgba(9, 13, 22, 0.85); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; }
+  .badge-right { right: 14px; background: rgba(8, 47, 73, 0.90); border: 1px solid rgba(56, 189, 248, 0.70); color: #bae6fd; }
+  .divider-line {
+    position: absolute; top: 0; bottom: 0; width: 3px; background: #38bdf8;
+    box-shadow: 0 0 18px #38bdf8; pointer-events: none; z-index: 6;
+  }
+  .divider-handle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: #0284c7; border: 2px solid #e0f2fe; color: #fff; font-weight: 800;
+    font-size: 13.5px; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+  }
+  .xray-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 16px; background: #0b1324; border-top: 1px solid #1e293b;
+  }
+  .xray-bar input[type=range] { flex: 1; min-width: 140px; accent-color: #38bdf8; cursor: ew-resize; }
+  .info-panel {
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  }
+  .slide-Tag {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.6px; color: #fbbf24; text-transform: uppercase;
+  }
+  .info-title { font-size: 21px; font-weight: 800; line-height: 1.28; color: #f8fafc; }
+  .info-lead { font-size: 14px; line-height: 1.5; color: #cbd5e1; padding-bottom: 12px; border-bottom: 1px solid #1e293b; }
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .bullet-list li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: #e2e8f0; }
+  .bullet-list li::before { content: "▸"; position: absolute; left: 0; top: 0; color: #38bdf8; font-weight: 900; }
+  .highlight-box {
+    margin-top: 4px; padding: 12px 14px; border-radius: 8px;
+    background: rgba(2, 132, 199, 0.14); border: 1px solid rgba(56, 189, 248, 0.38);
+    font-size: 12.5px; font-weight: 700; color: #bae6fd; line-height: 1.45;
+  }
+  .hint-foot {
+    font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between;
+    padding-top: 8px; border-top: 1px solid #1e293b;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-title">BURSA / NİLÜFER — KAYAPA (6247 ADA 1 PARSEL) • KAT KARŞILIĞI TANITIM SUNUMU</div>
+      <div class="brand-sub">30 Ağustos Zafer Mah. Barbaros Bulvarı No: 19 • %100 Mimari &amp; Statik Proje Uyumlu Canlı Web Sunumu</div>
+    </div>
+    <div class="pills">
+      <span class="pill gold">23.458,52 m² Arsa</span>
+      <span class="pill">8 Ayrık Blok • 168 Konut + Ticari</span>
+      <span class="pill">35×18m Açık + 25×9,4m Kapalı Havuz</span>
+      <span class="pill">Tek Bodrum: 252 Araç + 48 EV Şarj</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" onclick="step(-1)" title="Sol Ok">◀ Önceki</button>
+      <button class="btn" onclick="step(1)" title="Sağ Ok">Sonraki ▶</button>
+      <a id="dlBtn" class="btn primary" href="#" download="gorsel.jpg">⬇ Görseli İndir</a>
+      <a class="btn pdf" href="BURSA_KAYAPA_6247_1_KAT_KARSILIGI_SUNUMU.pdf" target="_blank">📄 PDF Sunum</a>
+      <button class="btn" onclick="toggleFS()">⛶ Tam Ekran</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabStrip"></nav>
+
+  <main class="workspace">
+    <section class="stage-card">
+      <div id="normalWrap" class="img-wrap">
+        <img id="mainImg" src="" alt="Proje Görseli" />
+        <button id="xrJumpBtn" class="float-btn xr hidden" onclick="selectSlide(2)">🩻 Sağa-Sola Sürgülü 3B Röntgeni Aç (↔)</button>
+        <button id="svBtn" class="float-btn sv hidden" onclick="toggleSV()">📍 Bugünkü Google Street View Sahayı Göster</button>
+      </div>
+
+      <div id="xrayWrap" class="hidden">
+        <div id="xrayStage" class="xray-stage" ondragstart="return false;">
+          <img id="xrayBase" src="" alt="Normal Görünüm" />
+          <img id="xrayTop" class="xray-top" style="-webkit-clip-path: inset(0 0 0 50%); clip-path: inset(0 0 0 50%);" src="" alt="3B Röntgen" />
+          <div class="badge-left">🏢 NORMAL MODEL</div>
+          <div class="badge-right">🩻 3B RÖNTGEN KESİTİ</div>
+          <div id="xrayLine" class="divider-line" style="left: 50%;">
+            <div class="divider-handle">◀ 🩻 Sağa-Sola Sürükleyin ▶</div>
+          </div>
+        </div>
+        <div class="xray-bar">
+          <button class="btn" onclick="stopAuto(); setSplit(100)">🏢 Tam Normal</button>
+          <input id="xrayRange" type="range" min="0" max="100" value="50" oninput="stopAuto(); setSplit(this.value)" />
+          <button class="btn" onclick="stopAuto(); setSplit(50)">%50 Kesit</button>
+          <button class="btn primary" onclick="stopAuto(); setSplit(0)">🩻 Tam Röntgen</button>
+          <button id="autoScanBtn" class="btn amber" onclick="toggleAuto()">✨ Otomatik Tarama</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="info-panel">
+      <div class="slide-Tag">
+        <span id="pTag">MASTERPLAN</span>
+        <span id="pCount">01 / 09</span>
+      </div>
+      <h1 class="info-title" id="pTitle"></h1>
+      <p class="info-lead" id="pLead"></p>
+      <ul class="bullet-list" id="pBullets"></ul>
+      <div class="highlight-box" id="pNote"></div>
+      <div class="hint-foot">
+        <span>⌨ Klavye Sol / Sağ ok tuşlarıyla geçiş yapabilirsiniz</span>
+        <span>%100 CAD Kilitli</span>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const SLIDES = [{"id": 1, "tab": "01- Kuşbakışı", "tag": "MASTERPLAN & GENEL VAZİYET", "title": "Genel Kuşbakışı & Yatay Lüks Masterplan", "dl": "01_GENEL_KUSBAKISI_MASTERPLAN.jpg", "lead": "Bursa / Nilüfer / 30 Ağustos Zafer (Kayapa), Barbaros Bulvarı No: 19 — 6247 Ada 1 Parsel (23.458,52 m²).", "bullets": ["8 ayrık blok (B1 imza L-blok + B2..B8): Zemin + 4 Kat + 2,80 m çekmeli gizli çatı dubleksi.", "Barbaros Bulvarı cephesinde içbükey oval karşılama meydanı ve tek katlı prestij ticari baza.", "+2,50 m kotunda %100 arabasız yeşil avlu ve çevre duvarı içinde kesintisiz yürüyüş parkuru.", "Komşu parseller ve alçak Kayapa ufuk çizgisiyle %100 gerçek saha ve CAD modeli uyumu."], "note": "TOPLAM: 168 Geniş Konut + Bulvar Ticari Baza • Ayrık Nizam Ferah Yerleşim"}, {"id": 2, "tab": "02- Street View", "tag": "SAHA DOĞRULAMA & ŞEFFAF TAKİP", "title": "40m Barbaros Bulvarı & Google Street View", "dl": "02_BARBAROS_BULVARI_VE_STREETVIEW.jpg", "lead": "Arsamızın bugünkü halini ve komşu binaları Google Street View üzerinden anında doğrulayabilirsiniz.", "bullets": ["Mevcut komşu bloklar, yol kotları ve parsel sınırları birebir gerçek saha görüntüsüne kilitlidir.", "Google Street View normalde 3–6 yılda güncellenirken, kurumsal iletişimle 6 ayda bir saha güncellemesi hedeflenmektedir.", "88 m tek katlı ticari vitrin ve içbükey oval yaya girişiyle bulvar üzerinde yüksek prestij.", "Üstteki sarı butonla bugünkü arsa görüntüsü ile bitmiş projeyi tek tıkla karşılaştırın."], "note": "ŞEFFAF SÜREÇ: Google Street View + 6 Aylık Periyodik Saha Güncelleme Takibi"}, {"id": 3, "tab": "🩻 03- Röntgen Sürgüsü (↔)", "tag": "STATİK & BIM MÜHENDİSLİK RÖNTGENİ", "title": "Canlı Sürgülü 3B Bina & Bodrum Röntgeni (↔)", "dl": "03_BINA_VE_BODRUM_3B_RONTGEN.jpg", "lead": "Mavi sürgüyü sağa-sola kaydırarak (veya Otomatik Tarama ile) Normal Model ve 3B Röntgeni karşılaştırın.", "bullets": ["TBDY 2018 tam uyumlu, h=125 cm C40/50 tek parça radye temel ve 8 betonarme perde çekirdek.", "0 Saplama Kolon: Tüm düşey taşıyıcılar bodrumdan çatıya kesintisiz iner; maksimum deprem güvenliği.", "84. Sokak %7,5 eğimli tek rampa ile inilen tek bodrum: dış ringde otopark, merkezde camlı sosyal kulüp.", "Her blokta çift asansör (1000 kg + 1600 kg sedye/yük) ve dikey mekanik/elektrik tesisat şaftları."], "note": "DEPREM GÜVENLİĞİ: C40/50 Beton • h=125 cm Radye • 0 Saplama Kolon"}, {"id": 4, "tab": "04- Ana Giriş & Güvenlik", "tag": "KARŞILAMA • MAHREMİYET & 7/24 GÜVENLİK", "title": "Gizemli Lüks Ana Giriş, Su Perdesi & 7/24 Güvenlik", "dl": "04_ANA_GIRIS_MAHREMIYET_VE_VIP_GUVENLIK.jpg", "lead": "İç bahçeden hiç alan çalmadan giriş kemeri altına yerleşen, site iç yaşamını dışarıdan zarifçe gizleyen kurgu.", "bullets": ["Turnikelerin hemen arkasında; şelaleli bazalt su aynası ve gizli ışıklı traverten-bronz mahremiyet perdesi.", "Solda 7/24 VIP Güvenlik & Danışma cam bankosu ve hemen yanında 1 adet geniş Misafir Girişi.", "Merkezde site sakinleri için kalabalık yaratmayan, ferah sadece 2 adet şık optik cam geçiş turnikesi.", "Sağda kuryelerin site içine hiç girmeden teslimat yaptığı 1 adet ayrı Kargo Girişi & Akıllı Kargo Odası."], "note": "TAM MAHREMİYET & SESSİZ LÜKS: 2 Sakin Turnikesi + 1 Misafir + 1 Ayrı Kargo Girişi"}, {"id": 5, "tab": "05- Açık Havuz & Ada Cafe", "tag": "PEYZAJ KALBİ & GÜN IŞIĞI CEPLERİ", "title": "35×18m Açık Havuz, Ada Cafe & 2 Yuvarlak Işık Deliği", "dl": "05_ACIK_HAVUZ_ADA_CAFE_VE_2_ISIK_DELIGI.jpg", "lead": "Peyzaj bütünlüğünü hiç küçültmeden yeraltı yaşam alanına doğal güneş indiren zarif mimari çözüm.", "bullets": ["Avlu merkezinde 630 m² (35×18 m) taşma kanallı açık yüzme havuzu ve geniş güneşlenme terasları.", "Havuz ortasında iki ahşap köprüyle ulaşılan 12×12 m yeşil çatılı, dört tarafı cam Ada Cafe.", "Çim peyzaj içinde sadece 2 adet kompakt yuvarlak cam ışık deliği (yeraltı cafeye doğal gün ışığı sağlar).", "Zemin kat bahçe villalarının önü açık, yeşil ve ferah iç avlu manzarasına bakar."], "note": "PEYZAJ ODAKLI: Büyük Çökük Avlu Yok • Peyzajı Koruyan 2 Kompakt Yuvarlak Işık Deliği"}, {"id": 6, "tab": "06- Kapalı Havuz & Cafe", "tag": "-1,80m TEK BODRUM • 4 MEVSİM SOSYAL KULÜP", "title": "Yeraltı Cafe, 25×9,4m Kapalı Havuz & Spor Kulübü", "dl": "06_KAPALI_HAVUZ_SOSYAL_VE_YERALTI_CAFE.jpg", "lead": "Tavandaki 2 yuvarlak ışık deliğinden süzülen doğal güneş ışığıyla ferah, sıfır-egzoz (+25 Pa) sosyal yaşam.", "bullets": ["Doğrudan 2 yuvarlak tavan ışık deliğinin altında konumlanan ferah Yeraltı Cafe & Vitamin Bar.", "EI90 akustik cam bölmeyle ayrılan 25×9,4 m dört mevsim ısıtmalı yarı-olimpik kapalı yüzme havuzu.", "Modern Fitness stüdyosu, SPA, sauna, buhar odası ve dinlenme locaları aynı aydınlık merkezde.", "+25 Pa pozitif basınçlı taze hava sistemiyle otopark kokusu ve egzozdan %100 yalıtılmış ortam."], "note": "4 MEVSİM KONFOR: Doğal Gün Işıklı Yeraltı Cafe + Isıtmalı Kapalı Havuz"}, {"id": 7, "tab": "07- Otopark & 48 EV Şarj", "tag": "-1,80m TEK BODRUM • OTOPARK & ŞARJ ALTYAPISI", "title": "252 Araçlık Otopark Ringi & 48× 22kW EV Şarj", "dl": "07_OTOPARK_VE_48_EV_SARJ.jpg", "lead": "Tek bodrum katta tüm site ihtiyacını çözen geniş, aydınlık ve elektrikli araçlara hazır otopark ringi.", "bullets": ["7,50 m çift yönlü epoksi kaplı sürüş koridoru ve toplam 252 araçlık konforlu kapalı park kapasitesi.", "48 adet 22 kW akıllı Elektrikli Araç (EV) şarj istasyonu (özel yeşil epoksi şarj cepleriyle hazır).", "Tavanda 12× CO sensörlü Jet-Fan ve tam otomatik yangın sprinkler hattı (-20 Pa negatif basınç).", "Blok asansör lobilerine ve sosyal kulübe geçişte +35 Pa çift kapılı cam Hava Kilitleri (Airlock)."], "note": "GELECEĞE HAZIR: 252 Kapalı Otopark + 48 Adet 22kW Elektrikli Araç Şarj Ünitesi"}, {"id": 8, "tab": "08- Bahçe Villası İçi", "tag": "ZEMİN KAT (+2,50m) ÖZEL YAŞAM", "title": "Ahşap Verandalı & Özel Bahçeli Zemin Villa Daireleri", "dl": "08_ZEMIN_VERANDALI_BAHCE_VILLASI_ICI.jpg", "lead": "Apartman güvenliğinde müstakil bahçe keyfi sunan 34 adet özel verandalı zemin kat dairesi.", "bullets": ["Geniş salon ve kuvars ada mutfaktan boydan boya sürme camlarla 1,80 m tik ahşap verandaya çıkış.", "1,25 m canlı çit ile çevrili özel çim bahçe kullanımı ve tam karşıda Ada Cafe & havuz manzarası.", "Yerden ısıtma, gizli tavan VRF iklimlendirme, doğal meşe parke ve yüksek tavan ferahlığı.", "Bahçe kotu (+2,50 m) araç trafiğine tamamen kapalı olduğu için çocuklar için %100 güvenli."], "note": "MÜSTAKİL HİS: 34 Adet Özel Verandalı ve Bahçe Kullanımlı Zemin Dairesi"}, {"id": 9, "tab": "09- Çatı Dubleks Teras", "tag": "PANORAMİK ÜST KAT YAŞAMI", "title": "2,80m Çekmeli Gizli Çatı Dubleksleri & Teras", "dl": "09_GIZLI_CATI_DUBLEKSI_TERAS_ICI.jpg", "lead": "Dış cephede bina yüksekliğini ve estetiği bozmayan, geniş panoramik teraslı çatı dubleksleri.", "bullets": ["Ana cepheden 2,80 m içeride konumlanan, 1,20 m traverten parapetli mahrem ve geniş teras alanı.", "Köşe birleşimsiz panoramik sürme doğramalarla tüm iç avluya, havuza ve Kayapa ufkuna hakim bakış.", "Üst katta geniş salon/yaşam alanı, açık hava yemek ve dinlenme terası kurgusu.", "Ayrık nizam blok yerleşimi sayesinde hiçbir blok birbirinin manzarasını ve güneşini kesmez."], "note": "PRESTİJ ETKİSİ: Kütleyi Bozmayan 2,80m Çekmeli Panoramik Teraslı Dubleksler"}];
+    const IMG_DATA = {"1": "img/01.jpg", "2": "img/02.jpg", "3": "img/03.jpg", "4": "img/04.jpg", "5": "img/05.jpg", "6": "img/06.jpg", "7": "img/07.jpg", "8": "img/08.jpg", "9": "img/09.jpg", "sv": "img/sv.jpg"};
+    // Preload all images in background for instant zero-lag switching
+    Object.values(IMG_DATA).forEach(u => { const i = new Image(); i.src = u; });
+
+    let curIdx = 0, svActive = false, curSplit = 50, autoRaf = null, autoDir = -1;
+
+    const tabStrip = document.getElementById("tabStrip");
+    SLIDES.forEach((s, idx) => {
+      const b = document.createElement("button");
+      b.id = "tab_" + idx;
+      b.textContent = s.tab;
+      b.className = "tab" + (s.id === 3 ? " xray" : "");
+      b.onclick = () => selectSlide(idx);
+      tabStrip.appendChild(b);
+    });
+
+    document.getElementById("xrayBase").src = IMG_DATA["1"];
+    document.getElementById("xrayTop").src = IMG_DATA["3"];
+
+    function stopAuto() {
+      if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = null; }
+      const ab = document.getElementById("autoScanBtn");
+      if (ab) ab.textContent = "✨ Otomatik Tarama";
+    }
+
+    function toggleAuto() {
+      if (autoRaf) { stopAuto(); return; }
+      document.getElementById("autoScanBtn").textContent = "⏸ Taramayı Durdur";
+      function stepAnim() {
+        curSplit += autoDir * 0.55;
+        if (curSplit <= 6) { curSplit = 6; autoDir = 1; }
+        else if (curSplit >= 94) { curSplit = 94; autoDir = -1; }
+        setSplit(curSplit);
+        autoRaf = requestAnimationFrame(stepAnim);
+      }
+      autoRaf = requestAnimationFrame(stepAnim);
+    }
+
+    function selectSlide(idx) {
+      stopAuto();
+      curIdx = (idx + SLIDES.length) % SLIDES.length;
+      svActive = false;
+      const s = SLIDES[curIdx];
+      SLIDES.forEach((item, i) => {
+        const b = document.getElementById("tab_" + i);
+        b.className = "tab" + (item.id === 3 ? " xray" : "") + (i === curIdx ? " active" : "");
+      });
+
+      const imgSrc = IMG_DATA[String(s.id)];
+      const dl = document.getElementById("dlBtn");
+      dl.href = imgSrc;
+      dl.download = s.dl;
+
+      document.getElementById("pTag").textContent = s.tag;
+      document.getElementById("pCount").textContent = String(s.id).padStart(2, "0") + " / 09";
+      document.getElementById("pTitle").textContent = s.title;
+      document.getElementById("pLead").textContent = s.lead;
+      const ul = document.getElementById("pBullets");
+      ul.innerHTML = "";
+      s.bullets.forEach(txt => {
+        const li = document.createElement("li");
+        li.textContent = txt;
+        ul.appendChild(li);
+      });
+      document.getElementById("pNote").textContent = s.note;
+
+      const xrJumpBtn = document.getElementById("xrJumpBtn");
+      if (s.id === 1) xrJumpBtn.classList.remove("hidden");
+      else xrJumpBtn.classList.add("hidden");
+
+      const svBtn = document.getElementById("svBtn");
+      if (s.id === 2) {
+        svBtn.classList.remove("hidden");
+        svBtn.textContent = "📍 Bugünkü Google Street View Sahayı Göster";
+      } else {
+        svBtn.classList.add("hidden");
+      }
+
+      if (s.id === 3) {
+        document.getElementById("normalWrap").classList.add("hidden");
+        document.getElementById("xrayWrap").classList.remove("hidden");
+      } else {
+        document.getElementById("xrayWrap").classList.add("hidden");
+        document.getElementById("normalWrap").classList.remove("hidden");
+        document.getElementById("mainImg").src = imgSrc;
+      }
+    }
+
+    function step(d) { selectSlide(curIdx + d); }
+    function toggleSV() {
+      svActive = !svActive;
+      document.getElementById("mainImg").src = svActive ? IMG_DATA["sv"] : IMG_DATA["2"];
+      document.getElementById("svBtn").textContent = svActive
+        ? "🏢 Tamamlanmış Projeyi Göster"
+        : "📍 Bugünkü Google Street View Sahayı Göster";
+    }
+
+    function setSplit(val) {
+      curSplit = Math.max(0, Math.min(100, Number(val)));
+      const cp = `inset(0 0 0 ${curSplit}%)`;
+      const xt = document.getElementById("xrayTop");
+      xt.style.webkitClipPath = cp;
+      xt.style.clipPath = cp;
+      document.getElementById("xrayLine").style.left = curSplit + "%";
+      document.getElementById("xrayRange").value = curSplit;
+    }
+
+    const xStage = document.getElementById("xrayStage");
+    let isDragging = false;
+    function moveSplit(e) {
+      const rect = xStage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      setSplit(((e.clientX - rect.left) / rect.width) * 100);
+    }
+    xStage.addEventListener("pointerdown", e => {
+      stopAuto();
+      isDragging = true;
+      if (xStage.setPointerCapture) xStage.setPointerCapture(e.pointerId);
+      moveSplit(e);
+    });
+    xStage.addEventListener("pointermove", e => { if (isDragging) moveSplit(e); });
+    xStage.addEventListener("pointerup", () => { isDragging = false; });
+    xStage.addEventListener("pointercancel", () => { isDragging = false; });
+    xStage.addEventListener("lostpointercapture", () => { isDragging = false; });
+
+    function toggleFS() {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) { if (el.requestFullscreen) el.requestFullscreen(); }
+      else { if (document.exitFullscreen) document.exitFullscreen(); }
+    }
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    });
+
+    selectSlide(0);
+  </script>
+</body>
+</html>

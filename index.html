@@ -6,25 +6,21 @@
 <title>Bursa Nilüfer Kayapa (6247 Ada 1 Parsel) — Kat Karşılığı Proje Tanıtım Sunumu</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    height: 100%;
+  html { scroll-behavior: smooth; }
+  body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: #070b12;
     color: #f1f5f9;
-  }
-  body {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
   }
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 20px;
-    background: linear-gradient(90deg, #0d1424 0%, #111c32 100%);
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 20px;
+    background: rgba(13, 20, 36, 0.96);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid #1e293b;
   }
   .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; color: #f8fafc; }
@@ -60,12 +56,23 @@
   .tab.active { background: #f59e0b; border-color: #fbbf24; color: #090d16; font-weight: 800; }
   .tab.xray { border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; font-weight: 800; }
   .tab.xray.active { background: #0284c7; border-color: #bae6fd; color: #ffffff; box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+  .tab.lux {
+    background: linear-gradient(90deg, rgba(245,158,11,0.18), rgba(217,119,6,0.28));
+    border-color: rgba(251, 191, 36, 0.75);
+    color: #fde68a;
+    font-weight: 800;
+  }
+  .tab.lux.active {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+    border-color: #fef3c7;
+    color: #090d16;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+  }
   .workspace {
-    flex: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 385px;
     gap: 18px;
-    padding: 14px 20px;
+    padding: 14px 20px 22px;
     align-items: center;
     max-width: 1860px;
     width: 100%;
@@ -75,29 +82,15 @@
     .workspace { grid-template-columns: 1fr; align-items: start; }
   }
   .stage-card {
-    background: #0f172a;
-    border: 1px solid #1e293b;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 18px 45px rgba(0,0,0,0.5);
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 18px 45px rgba(0,0,0,0.5);
   }
   .img-wrap, .xray-stage {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1376 / 768;
-    max-height: calc(100vh - 155px);
-    background: #05080f;
-    overflow: hidden;
+    position: relative; width: 100%; aspect-ratio: 1376 / 768;
+    max-height: calc(100vh - 165px); background: #05080f; overflow: hidden;
   }
-  .img-wrap img, .xray-stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-  .xray-stage {
-    user-select: none; -webkit-user-select: none; touch-action: none; cursor: ew-resize;
-  }
+  .img-wrap img, .xray-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .xray-stage { user-select: none; -webkit-user-select: none; touch-action: none; cursor: ew-resize; }
   .xray-stage img { pointer-events: none; }
   .xray-top { position: absolute; inset: 0; }
   .float-btn {
@@ -152,6 +145,109 @@
     font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between;
     padding-top: 8px; border-top: 1px solid #1e293b;
   }
+
+  /* Illustrated Luxury Features & Niches Catalog Section */
+  .catalog-section {
+    max-width: 1860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+    border-top: 1px solid #1e293b;
+  }
+  .catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .cat-eyebrow {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.8px; color: #fbbf24; text-transform: uppercase;
+  }
+  .cat-title {
+    font-size: 26px; font-weight: 800; color: #f8fafc; margin-top: 4px;
+  }
+  .cat-sub {
+    font-size: 14px; color: #94a3b8; max-width: 780px; line-height: 1.5;
+  }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 960px) {
+    .catalog-grid { grid-template-columns: 1fr; }
+  }
+  .lux-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .lux-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .lux-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #05080f;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .lux-img-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.25s ease;
+  }
+  .lux-card:hover .lux-img-box img { transform: scale(1.02); }
+  .lux-zoom-hint {
+    position: absolute; bottom: 10px; right: 10px;
+    background: rgba(9, 13, 22, 0.82); border: 1px solid rgba(255,255,255,0.2);
+    color: #e2e8f0; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  }
+  .lux-body {
+    padding: 18px 20px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .lux-badge {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.6px; color: #fbbf24; text-transform: uppercase;
+  }
+  .lux-title {
+    font-size: 18px; font-weight: 800; color: #f8fafc; line-height: 1.3;
+  }
+  .lux-desc {
+    font-size: 13.5px; line-height: 1.55; color: #cbd5e1;
+  }
+
+  /* Fullscreen Lightbox Modal */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4, 7, 13, 0.94);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .lb-inner {
+    max-width: 1420px; width: 100%;
+    background: #0f172a; border: 1px solid #334155; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.85);
+  }
+  .lb-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; background: #0b1220; border-bottom: 1px solid #1e293b;
+  }
+  .lb-title { font-size: 16px; font-weight: 800; color: #f8fafc; }
+  .lb-img-wrap { width: 100%; max-height: 76vh; background: #05080f; display: flex; justify-content: center; }
+  .lb-img-wrap img { max-width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+  .lb-desc { padding: 14px 18px; font-size: 14px; line-height: 1.5; color: #cbd5e1; border-top: 1px solid #1e293b; }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -159,12 +255,12 @@
   <header class="topbar">
     <div>
       <div class="brand-title">BURSA / NİLÜFER — KAYAPA (6247 ADA 1 PARSEL) • KAT KARŞILIĞI PROJE TANITIM SUNUMU</div>
-      <div class="brand-sub">30 Ağustos Zafer Mah. Barbaros Bulvarı No: 19 • Mimari &amp; Mühendislik Proje Tanıtım Dosyası</div>
+      <div class="brand-sub">30 Ağustos Zafer Mah. Barbaros Bulvarı No: 19 • Mimari, Mühendislik &amp; Özel Donatı Tanıtım Dosyası</div>
     </div>
     <div class="pills">
       <span class="pill gold">23.458,52 m² Arsa</span>
       <span class="pill">8 Ayrık Blok • 168 Konut + Ticari</span>
-      <span class="pill">35×18m Açık + 25×9,4m Kapalı Havuz</span>
+      <span class="pill">Soğuk Kargo &amp; VIP Concierge</span>
       <span class="pill">Tek Bodrum: 252 Araç + 48 EV Şarj</span>
     </div>
     <div class="nav-actions">
@@ -178,7 +274,7 @@
 
   <nav class="tabs" id="tabStrip"></nav>
 
-  <main class="workspace">
+  <main id="slideWorkspace" class="workspace">
     <section class="stage-card">
       <div id="normalWrap" class="img-wrap">
         <img id="mainImg" src="" alt="Proje Görseli" />
@@ -215,6 +311,7 @@
       <p class="info-lead" id="pLead"></p>
       <ul class="bullet-list" id="pBullets"></ul>
       <div class="highlight-box" id="pNote"></div>
+      <button class="btn amber" style="width:100%; padding:10px; font-size:13px;" onclick="openCatalogView()">⭐ Fotoğraflı Lüks Özellikler &amp; Nişler Listesini Gör ↓</button>
       <div class="hint-foot">
         <span>⌨ Klavye Sol / Sağ ok tuşlarıyla geçiş yapabilirsiniz</span>
         <span>6247 Ada / 1 Parsel</span>
@@ -222,12 +319,37 @@
     </aside>
   </main>
 
+  <section id="catalogSection" class="catalog-section">
+    <div class="catalog-header">
+      <div>
+        <div class="cat-eyebrow">PROJE STANDARTLARI • ÖZEL HİZMETLER, SOSYAL KULÜP &amp; MİMARİ DETAYLAR</div>
+        <h2 class="cat-title">Fotoğraflı Lüks Özellikler, Hizmetler &amp; Daire İçi Nişler Listesi</h2>
+      </div>
+      <p class="cat-sub">Projede standart olarak sunulan soğuk zincir kargo sistemi, iç dağıtım personeli, klimalı misafir salonu, elektrikli şarj altyapısı, dört mevsim kapalı sosyal kulüp ve daire içi özel mimari niş detayları. (Büyütmek için fotoğraflara tıklayabilirsiniz.)</p>
+    </div>
+    <div id="catalogGrid" class="catalog-grid"></div>
+  </section>
+
+  <div id="lightbox" class="lightbox hidden" onclick="if(event.target===this) closeLB()">
+    <div class="lb-inner">
+      <div class="lb-top">
+        <div id="lbTitle" class="lb-title"></div>
+        <button class="btn primary" onclick="closeLB()">✕ Kapat (ESC)</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="Detay Görseli" />
+      </div>
+      <div id="lbDesc" class="lb-desc"></div>
+    </div>
+  </div>
+
   <script>
-    const SLIDES = [{"id": 1, "tab": "01- Genel Vaziyet", "tag": "GENEL VAZİYET & MİMARİ KONSEPT", "title": "Genel Kuşbakışı & Yatay Lüks Yaşam Konsepti", "dl": "01_GENEL_KUSBAKISI_MASTERPLAN.jpg", "lead": "Bursa / Nilüfer / 30 Ağustos Zafer Mah. (Kayapa), Barbaros Bulvarı No: 19 — 6247 Ada 1 Parsel (23.458,52 m²).", "bullets": ["23.458,52 m² arsa üzerinde 8 ayrık blokta toplam 168 nitelikli konut ve bulvar cepheli kurumsal ticari üniteler.", "Yatay mimari anlayışıyla Zemin + 4 Normal Kat + 2,80 m çekmeli çatı dubleksi düzeninde ferah blok yerleşimi.", "+2,50 m bahçe kotunda araç trafiğinden tamamen arındırılmış (%100 yayalaştırılmış) güvenli yeşil iç avlu.", "Site çevre duvarı boyunca kesintisiz yürüyüş parkuru, açık/kapalı yüzme havuzları ve zengin sosyal donatılar."], "note": "PROJE ÖZETİ: 23.458,52 m² Arsa • 8 Ayrık Blok • 168 Konut + Bulvar Ticari Üniteler"}, {"id": 2, "tab": "02- Bulvar Cephesi", "tag": "KONUM DEĞERİ & BULVAR CEPHESİ", "title": "40m Barbaros Bulvarı Cephesi & Çevre Uyumu", "dl": "02_BARBAROS_BULVARI_CEPHESI.jpg", "lead": "Bölgenin ana ulaşım aksı olan 40 metrelik Barbaros Bulvarı üzerinde yüksek prestij değerine sahip cephe kurgusu.", "bullets": ["Bulvar boyunca 88 metre genişliğinde tek katlı seçkin ticari vitrin ve içbükey oval yaya karşılama meydanı.", "Arsanın mevcut topografyası, yol kotları ve çevredeki komşu yapılaşma düzeniyle birebir uyumlu mimari yerleşim.", "Yeşil çatılı ticari baza sayesinde iç avludaki konut yaşamını bulvar trafiğinden ve gürültüsünden koruyan tasarım.", "Üstteki buton yardımıyla parselin bugünkü mevcut Street View saha görüntüsü ve proje cephesi karşılaştırılabilir."], "note": "YÜKSEK KONUM DEĞERİ: 40m Ana Bulvar Cephesi • Kurumsal Ticari Vitrin & Karşılama"}, {"id": 3, "tab": "🩻 03- 3B Röntgen (↔)", "tag": "DEPREM GÜVENLİĞİ & MÜHENDİSLİK ALTYAPISI", "title": "3B Taşıyıcı Sistem & Tek Bodrum Röntgeni (↔)", "dl": "03_TAŞIYICI_SISTEM_VE_BODRUM_RONTGENI.jpg", "lead": "Sürgüyü sağa-sola kaydırarak yapıların betonarme taşıyıcı sistemini, radye temelini ve bodrum altyapısını inceleyebilirsiniz.", "bullets": ["TBDY 2018 Deprem Yönetmeliği'ne tam uyumlu, C40/50 sınıfı beton ve h=125 cm kalınlığında tek parça radye temel.", "Sıfır (0) Saplama Kolon prensibi: Tüm perde ve kolonlar bodrumdan çatıya kesintisiz devam eder.", "8 blokta betonarme perde çekirdek ve her blokta çift asansör (1000 kg yolcu + 1600 kg sedye/yük asansörü).", "84. Sokak cephesinden %7,5 eğimli tek rampa ile ulaşılan tek bodrum katta kapalı otopark ringi ve merkezi sosyal kulüp."], "note": "YAPI GÜVENLİĞİ: TBDY 2018 • C40/50 Beton • h=125 cm Radye Temel • 0 Saplama Kolon"}, {"id": 4, "tab": "04- Ana Giriş & Güvenlik", "tag": "ANA GİRİŞ MEYDANI • MAHREMİYET & GÜVENLİK", "title": "Prestij Ana Giriş, Su Perdesi & 7/24 Güvenlik", "dl": "04_ANA_GIRIS_VE_7_24_GUVENLIK.jpg", "lead": "Bulvardan itibaren yüksek prestij hissi veren, site içi yaşamı ve havuz alanını dış bakışlardan koruyan kontrollü giriş düzeni.", "bullets": ["Giriş kemeri altında, iç bahçeden alan kaybı yaratmayan şelaleli bazalt su perdesi ve ışıklı traverten-bronz mahremiyet duvarı.", "Sol kanatta 7/24 Güvenlik & Resepsiyon karşılama bankosu ve misafirler için 1 adet geniş kontrollü Misafir Girişi.", "Merkezde site sakinleri için ferah ve akıcı geçiş sağlayan 2 adet kartlı/biyometrik optik cam turnike.", "Sağ kanatta site içi yaya trafiğiyle kesişmeyen 1 adet ayrı Kargo/Kurye Girişi ve akıllı kargo teslimat odası."], "note": "KONTROLLÜ & MAHREM GİRİŞ: 7/24 Güvenlik • 2 Sakin Turnikesi + 1 Misafir + 1 Ayrı Kargo"}, {"id": 5, "tab": "05- Açık Havuz & Peyzaj", "tag": "İÇ AVLU PEYZAJI & AÇIK SOSYAL ALANLAR", "title": "35×18m Açık Yüzme Havuzu, Ada Cafe & Yeşil Avlu", "dl": "05_ACIK_HAVUZ_VE_ADA_CAFE.jpg", "lead": "8 bloğun ortasında geniş blok mesafeleriyle korunan, ferah ve kesintisiz yeşil peyzaj alanı.", "bullets": ["İç avlu merkezinde 630 m² (35×18 m) taşma kanallı açık yüzme havuzu, çocuk havuzu ve güneşlenme terasları.", "Havuz ortasında iki ahşap yaya köprüsüyle ulaşılan 12×12 m yeşil çatılı, dört cephesi cam Ada Cafe.", "Yeşil alanı daraltmadan alt kattaki sosyal kulübe doğal gün ışığı indiren 2 adet dairesel cam tavan ışıklığı.", "Zengin bitkilendirme, dinlenme locaları ve tüm daireler için ferah iç bahçe manzarası."], "note": "FERAH PEYZAJ ALANI: 630 m² Açık Havuz • Yeşil Çatılı Cam Ada Cafe • %100 Araçsız Avlu"}, {"id": 6, "tab": "06- Kapalı Havuz & Kulüp", "tag": "4 MEVSİM KAPALI SOSYAL TESİS & SPOR KULÜBÜ", "title": "Doğal Gün Işıklı Sosyal Kulüp & Kapalı Havuz", "dl": "06_KAPALI_HAVUZ_VE_SOSYAL_KULUP.jpg", "lead": "Yaz-kış kesintisiz kullanıma uygun, doğal gün ışığı alan ferah kapalı sosyal yaşam ve spor merkezi.", "bullets": ["Tavandaki 2 adet dairesel cam ışıklıktan doğrudan doğal güneş ışığı alan ferah Cafe, Vitamin Bar ve dinlenme alanı.", "Akustik ve ısı yalıtımlı cam bölmeyle ayrılan 25×9,4 m ölçülerinde dört mevsim ısıtmalı kapalı yüzme havuzu.", "Fitness salonu, pilates/yoga stüdyosu, sauna, buhar odası ve soyunma alanlarını kapsayan tam donanımlı kulüp.", "Pozitif basınçlı (%100 taze havalı) iklimlendirme sistemiyle otopark bölümünden tamamen yalıtılmış temiz hava konforu."], "note": "YAZ-KIŞ SOSYAL YAŞAM: Gün Işıklı Cafe-Lokal • 25×9,4m Isıtmalı Kapalı Havuz • Fitness & SPA"}, {"id": 7, "tab": "07- Otopark & EV Şarj", "tag": "KAPALI OTOPARK & ELEKTRİKLİ ARAÇ ALTYAPISI", "title": "252 Araçlık Kapalı Otopark & 48 Adet EV Şarj", "dl": "07_KAPALI_OTOPARK_VE_EV_SARJ.jpg", "lead": "Tüm araç trafiğini yer altına alarak bahçe kotunu tamamen yayalara bırakan, yüksek kapasiteli tek bodrum otoparkı.", "bullets": ["7,50 m genişliğinde çift yönlü konforlu sürüş koridorları, epoksi zemin kaplaması ve toplam 252 araçlık park kapasitesi.", "Yeni nesil elektrikli araçlar için hazır 48 adet 22 kW akıllı şarj istasyonu altyapısı.", "Otomatik yangın söndürme (sprinkler) sistemi ve karbonmonoksit sensörlü 12 adet Jet-Fan duman tahliye sistemi.", "Otoparktan her bloğun çift asansörlü lobisine doğrudan, çift kapılı basınçlı hava kilidi üzerinden güvenli erişim."], "note": "OTOPARK ALTYAPISI: 252 Kapalı Park Yeri • 48× 22kW Elektrikli Araç Şarjı • Doğrudan Asansör"}, {"id": 8, "tab": "08- Bahçe Daireleri", "tag": "DAİRE İÇ MİMARİSİ • ZEMİN BAHÇE DAİRELERİ", "title": "Ahşap Verandalı & Özel Bahçeli Zemin Daireleri", "dl": "08_ZEMIN_VERANDALI_BAHCE_DAIRESI.jpg", "lead": "Site güvenliği ve konforu içinde müstakil bahçe yaşamı sunan 34 adet özel bahçe kullanımlı zemin kat dairesi.", "bullets": ["Geniş salon ve modern ada mutfaktan boydan boya sürme doğramalarla 1,80 m derinliğinde ahşap verandaya doğrudan çıkış.", "Canlı çit bitkileriyle sınırlandırılmış özel çim bahçe alanı ve ferah havuz / iç peyzaj manzarası.", "Yerden ısıtma sistemi, gizli tavan VRF klima altyapısı, birinci sınıf ahşap parke ve yüksek tavanlı ferah iç mekan.", "Araçsız iç avlu kurgusu sayesinde çocuklu aileler için doğrudan bahçeye güvenli erişim imkanı."], "note": "MÜSTAKİL BAHÇE KONFORU: 34 Adet Özel Verandalı ve Bahçe Kullanımlı Zemin Dairesi"}, {"id": 9, "tab": "09- Çatı Dubleksleri", "tag": "DAİRE İÇ MİMARİSİ • ÇATI DUBLEKSLERİ", "title": "Panoramik Teraslı Çatı Dubleksi Daireler", "dl": "09_PANORAMIK_TERASLI_CATI_DUBLEKSI.jpg", "lead": "Bina dış cephe estetiğini ve yatay mimari silüeti koruyan, geniş açık teraslı üst kat dubleks daireler.", "bullets": ["Ana bina cephesinden 2,80 m içeride konumlanan, 1,20 m doğal taş parapetli geniş ve mahrem çatı terası.", "Geniş açıklıklı alüminyum sürme cam sistemleriyle iç avluya, yüzme havuzuna ve açık ufka hakim panoramik bakış.", "Açık hava oturma ve yemek düzenine uygun geniş teras kullanımıyla birleşen ferah üst kat yaşam alanı.", "Ayrık nizam blok yerleşimi ve geniş cephe aralıkları sayesinde gün boyu doğal ışık alan ferah iç mekanlar."], "note": "PANORAMİK TERAS YAŞAMI: Yatay Silüeti Koruyan Geniş Teraslı Nitelikli Çatı Dubleksleri"}];
-    const IMG_DATA = {"1": "img/01.jpg", "2": "img/02.jpg", "3": "img/03.jpg", "4": "img/04.jpg", "5": "img/05.jpg", "6": "img/06.jpg", "7": "img/07.jpg", "8": "img/08.jpg", "9": "img/09.jpg", "sv": "img/sv.jpg"};
+    const SLIDES = [{"id": 1, "tab": "01- Genel Vaziyet", "tag": "GENEL VAZİYET & MİMARİ KONSEPT", "title": "Genel Kuşbakışı & Yatay Lüks Yaşam Konsepti", "dl": "01_GENEL_KUSBAKISI_MASTERPLAN.jpg", "lead": "Bursa / Nilüfer / 30 Ağustos Zafer Mah. (Kayapa), Barbaros Bulvarı No: 19 — 6247 Ada 1 Parsel (23.458,52 m²).", "bullets": ["23.458,52 m² arsa üzerinde 8 ayrık blokta toplam 168 nitelikli konut ve bulvar cepheli kurumsal ticari üniteler.", "Yatay mimari anlayışıyla Zemin + 4 Normal Kat + 2,80 m çekmeli çatı dubleksi düzeninde ferah blok yerleşimi.", "+2,50 m bahçe kotunda araç trafiğinden tamamen arındırılmış (%100 yayalaştırılmış) güvenli yeşil iç avlu.", "Site çevre duvarı boyunca kesintisiz yürüyüş parkuru, açık/kapalı yüzme havuzları ve zengin sosyal donatılar."], "note": "PROJE ÖZETİ: 23.458,52 m² Arsa • 8 Ayrık Blok • 168 Konut + Bulvar Ticari Üniteler"}, {"id": 2, "tab": "02- Bulvar Cephesi", "tag": "KONUM DEĞERİ & BULVAR CEPHESİ", "title": "40m Barbaros Bulvarı Cephesi & Çevre Uyumu", "dl": "02_BARBAROS_BULVARI_CEPHESI.jpg", "lead": "Bölgenin ana ulaşım aksı olan 40 metrelik Barbaros Bulvarı üzerinde yüksek prestij değerine sahip cephe kurgusu.", "bullets": ["Bulvar boyunca 88 metre genişliğinde tek katlı seçkin ticari vitrin ve içbükey oval yaya karşılama meydanı.", "Arsanın mevcut topografyası, yol kotları ve çevredeki komşu yapılaşma düzeniyle birebir uyumlu mimari yerleşim.", "Yeşil çatılı ticari baza sayesinde iç avludaki konut yaşamını bulvar trafiğinden ve gürültüsünden koruyan tasarım.", "Üstteki buton yardımıyla parselin bugünkü mevcut Street View saha görüntüsü ve proje cephesi karşılaştırılabilir."], "note": "YÜKSEK KONUM DEĞERİ: 40m Ana Bulvar Cephesi • Kurumsal Ticari Vitrin & Karşılama"}, {"id": 3, "tab": "🩻 03- 3B Röntgen (↔)", "tag": "DEPREM GÜVENLİĞİ & MÜHENDİSLİK ALTYAPISI", "title": "3B Taşıyıcı Sistem & Tek Bodrum Röntgeni (↔)", "dl": "03_TASIYICI_SISTEM_VE_BODRUM_RONTGENI.jpg", "lead": "Sürgüyü sağa-sola kaydırarak yapıların betonarme taşıyıcı sistemini, radye temelini ve bodrum altyapısını inceleyebilirsiniz.", "bullets": ["TBDY 2018 Deprem Yönetmeliği'ne tam uyumlu, C40/50 sınıfı beton ve h=125 cm kalınlığında tek parça radye temel.", "Sıfır (0) Saplama Kolon prensibi: Tüm perde ve kolonlar bodrumdan çatıya kesintisiz devam eder.", "8 blokta betonarme perde çekirdek ve her blokta çift asansör (1000 kg yolcu + 1600 kg sedye/yük asansörü).", "84. Sokak cephesinden %7,5 eğimli tek rampa ile ulaşılan tek bodrum katta kapalı otopark ringi ve merkezi sosyal kulüp."], "note": "YAPI GÜVENLİĞİ: TBDY 2018 • C40/50 Beton • h=125 cm Radye Temel • 0 Saplama Kolon"}, {"id": 4, "tab": "04- Ana Giriş & Güvenlik", "tag": "ANA GİRİŞ MEYDANI • MAHREMİYET & GÜVENLİK", "title": "Prestij Ana Giriş, Su Perdesi & 7/24 Güvenlik", "dl": "04_ANA_GIRIS_VE_7_24_GUVENLIK.jpg", "lead": "Bulvardan itibaren yüksek prestij hissi veren, site içi yaşamı ve havuz alanını dış bakışlardan koruyan kontrollü giriş düzeni.", "bullets": ["Giriş kemeri altında, iç bahçeden alan kaybı yaratmayan şelaleli bazalt su perdesi ve ışıklı traverten-bronz mahremiyet duvarı.", "Sol kanatta 7/24 Güvenlik & Resepsiyon karşılama bankosu ve misafirler için 1 adet geniş kontrollü Misafir Girişi.", "Merkezde site sakinleri için ferah ve akıcı geçiş sağlayan 2 adet kartlı/biyometrik optik cam turnike.", "Sağ kanatta site içi yaya trafiğiyle kesişmeyen 1 adet ayrı Kargo/Kurye Girişi ve soğuk depolu teslimat merkezi."], "note": "KONTROLLÜ & MAHREM GİRİŞ: 7/24 Güvenlik • 2 Sakin Turnikesi + 1 Misafir + 1 Ayrı Kargo"}, {"id": 5, "tab": "05- Açık Havuz & Peyzaj", "tag": "İÇ AVLU PEYZAJI & AÇIK SOSYAL ALANLAR", "title": "35×18m Açık Yüzme Havuzu, Ada Cafe & Yeşil Avlu", "dl": "05_ACIK_HAVUZ_VE_ADA_CAFE.jpg", "lead": "8 bloğun ortasında geniş blok mesafeleriyle korunan, ferah ve kesintisiz yeşil peyzaj alanı.", "bullets": ["İç avlu merkezinde 630 m² (35×18 m) taşma kanallı açık yüzme havuzu, çocuk havuzu ve güneşlenme terasları.", "Havuz ortasında iki ahşap yaya köprüsüyle ulaşılan 12×12 m yeşil çatılı, dört cephesi cam Ada Cafe.", "Yeşil alanı daraltmadan alt kattaki sosyal kulübe doğal gün ışığı indiren 2 adet dairesel cam tavan ışıklığı.", "Zengin bitkilendirme, dinlenme locaları ve tüm daireler için ferah iç bahçe manzarası."], "note": "FERAH PEYZAJ ALANI: 630 m² Açık Havuz • Yeşil Çatılı Cam Ada Cafe • %100 Araçsız Avlu"}, {"id": 6, "tab": "06- Kapalı Havuz & Kulüp", "tag": "4 MEVSİM KAPALI SOSYAL TESİS & SPOR KULÜBÜ", "title": "Doğal Gün Işıklı Sosyal Kulüp & Kapalı Havuz", "dl": "06_KAPALI_HAVUZ_VE_SOSYAL_KULUP.jpg", "lead": "Yaz-kış kesintisiz kullanıma uygun, doğal gün ışığı alan ferah kapalı sosyal yaşam ve spor merkezi.", "bullets": ["Tavandaki 2 adet dairesel cam ışıklıktan doğrudan doğal güneş ışığı alan ferah Cafe, Vitamin Bar ve dinlenme alanı.", "Akustik ve ısı yalıtımlı cam bölmeyle ayrılan 25×9,4 m ölçülerinde dört mevsim ısıtmalı kapalı yüzme havuzu.", "Fitness salonu, pilates/yoga stüdyosu, Türk hamamı, sauna, buhar odası ve cep sinemasını kapsayan kulüp.", "Pozitif basınçlı (%100 taze havalı) iklimlendirme sistemiyle otopark bölümünden tamamen yalıtılmış temiz hava konforu."], "note": "YAZ-KIŞ SOSYAL YAŞAM: Gün Işıklı Cafe-Lokal • 25×9,4m Isıtmalı Kapalı Havuz • Fitness & SPA"}, {"id": 7, "tab": "07- Otopark & EV Şarj", "tag": "KAPALI OTOPARK & ELEKTRİKLİ ARAÇ ALTYAPISI", "title": "252 Araçlık Kapalı Otopark & 48 Adet EV Şarj", "dl": "07_KAPALI_OTOPARK_VE_EV_SARJ.jpg", "lead": "Tüm araç trafiğini yer altına alarak bahçe kotunu tamamen yayalara bırakan, yüksek kapasiteli tek bodrum otoparkı.", "bullets": ["7,50 m genişliğinde çift yönlü konforlu sürüş koridorları, epoksi zemin kaplaması ve toplam 252 araçlık park kapasitesi.", "Yeni nesil elektrikli araçlar için hazır 48 adet 22 kW akıllı şarj istasyonu ve her daireye özel kilitli depo alanı.", "Otomatik yangın söndürme (sprinkler) sistemi ve karbonmonoksit sensörlü 12 adet Jet-Fan duman tahliye sistemi.", "Otoparktan her bloğun çift asansörlü lobisine doğrudan, çift kapılı basınçlı hava kilidi üzerinden güvenli erişim."], "note": "OTOPARK ALTYAPISI: 252 Kapalı Park Yeri • 48× 22kW Elektrikli Araç Şarjı • 168 Özel Depo"}, {"id": 8, "tab": "08- Bahçe Daireleri", "tag": "DAİRE İÇ MİMARİSİ • ZEMİN BAHÇE DAİRELERİ", "title": "Ahşap Verandalı & Özel Bahçeli Zemin Daireleri", "dl": "08_ZEMIN_VERANDALI_BAHCE_DAIRESI.jpg", "lead": "Site güvenliği ve konforu içinde müstakil bahçe yaşamı sunan 34 adet özel bahçe kullanımlı zemin kat dairesi.", "bullets": ["Geniş salon ve modern ada mutfaktan boydan boya sürme doğramalarla 1,80 m derinliğinde ahşap verandaya doğrudan çıkış.", "Canlı çit bitkileriyle sınırlandırılmış özel çim bahçe alanı ve ferah havuz / iç peyzaj manzarası.", "Yerden ısıtma sistemi, gizli tavan VRF klima altyapısı, birinci sınıf ahşap parke ve özel gömme dolap nişleri.", "Araçsız iç avlu kurgusu sayesinde çocuklu aileler için doğrudan bahçeye güvenli erişim imkanı."], "note": "MÜSTAKİL BAHÇE KONFORU: 34 Adet Özel Verandalı ve Bahçe Kullanımlı Zemin Dairesi"}, {"id": 9, "tab": "09- Çatı Dubleksleri", "tag": "DAİRE İÇ MİMARİSİ • ÇATI DUBLEKSLERİ", "title": "Panoramik Teraslı Çatı Dubleksi Daireler", "dl": "09_PANORAMIK_TERASLI_CATI_DUBLEKSI.jpg", "lead": "Bina dış cephe estetiğini ve yatay mimari silüeti koruyan, geniş açık teraslı üst kat dubleks daireler.", "bullets": ["Ana bina cephesinden 2,80 m içeride konumlanan, 1,20 m doğal taş parapetli geniş ve mahrem çatı terası.", "Geniş açıklıklı alüminyum sürme cam sistemleriyle iç avluya, yüzme havuzuna ve açık ufka hakim panoramik bakış.", "Açık hava oturma ve yemek düzenine uygun geniş teras kullanımıyla birleşen ferah üst kat yaşam alanı.", "Ayrık nizam blok yerleşimi ve geniş cephe aralıkları sayesinde gün boyu doğal ışık alan ferah iç mekanlar."], "note": "PANORAMİK TERAS YAŞAMI: Yatay Silüeti Koruyan Geniş Teraslı Nitelikli Çatı Dubleksleri"}];
+    const LUX_ITEMS = [{"img_key": "lux1", "badge": "GÜVENLİ TESLİMAT & SOĞUK ZİNCİR", "title": "Soğuk Depolu Kargo Merkezi & 2 Özel Dağıtım Personeli", "desc": "Site içerisine hiçbir dış kargocu veya kurye giremez. Sıcakta bozulabilecek et, süt, taze gıda ve ilaç siparişleri girişteki soğuk hava depolu (+4°C / -18°C) dolaplarda muhafaza edilir; market ve yemek siparişleri sitenin kadrolu 2 özel personeli tarafından daire kapısına teslim edilir."}, {"img_key": "lux2", "badge": "OTEL KONFORUNDA KARŞILAMA", "title": "Klimalı & Yerden Isıtmalı VIP Giriş Bekleme Salonu", "desc": "Ana girişte dört mevsim VRF klimalı ve yerden ısıtmalı olarak hizmet veren; ikram barı, konforlu oturma grupları ve 7/24 resepsiyon desteğiyle sakinlerin ve misafirlerin ağırlandığı prestijli dinlenme ve bekleme salonu."}, {"img_key": "7", "badge": "ELEKTRİKLİ ARAÇ & DEPOLAMA ALTYAPISI", "title": "48 Adet 22kW EV Şarj İstasyonu, 168 Özel Depo & Yük Cepleri", "desc": "252 araçlık kapalı otoparkta 48 adet 22 kW akıllı elektrikli araç şarj alanı, her daireye tahsisli kilitli bodrum depo odası (168 adet) ve her blok altında 1600 kg yük/sedye asansörüne doğrudan bağlanan eşya indirme cepleri."}, {"img_key": "6", "badge": "4 MEVSİM KAPALI SOSYAL YAŞAM", "title": "Isıtmalı Kapalı Yüzme Havuzu (25×9,4m) & Gün Işıklı Cafe", "desc": "Avludaki 2 dairesel tavan ışıklığından doğal güneş alan ferah Cafe & Vitamin Bar, akustik cam bölmeyle ayrılan dört mevsim ısıtmalı kapalı yüzme havuzu (engelli liftli) ve otoparktan bağımsız %100 taze havalı iklimlendirme."}, {"img_key": "lux3", "badge": "KAPALI SOSYAL ALAN • WELLNESS & SPOR", "title": "Türk Hamamı, Fin Saunası, Buhar Odası & Fitness-Pilates", "desc": "Sosyal kulüp bünyesinde alttan ısıtmalı göbek taşlı mermer Türk Hamamı, sedir ağacı Fin saunası, buhar odası, dinlenme locaları ve son teknoloji ekipmanlarla donatılmış geniş Fitness & Pilates stüdyosu."}, {"img_key": "lux4", "badge": "KAPALI SOSYAL ALAN • KÜLTÜR & ÇALIŞMA", "title": "VIP Cep Sineması, Bilardo, Hobi & Ortak Çalışma Kulübü", "desc": "Akustik yalıtımlı özel koltuklu VIP Cep Sineması, bilardo ve hobi oyun salonu, evden çalışan sakinler için sessiz kütüphane / ortak çalışma masaları ve bahçe içinde 4 adet müstakil cam çalışma kabini."}, {"img_key": "lux5", "badge": "DAİRE İÇİ ÖZEL MİMARİ NİŞLER — 1", "title": "Vestiyer Nişi, Gizli Çamaşır Kulesi, Kahve Nişi & Merkezi Vakum", "desc": "Daire girişinde oturma banklı ve gizli ayakkabılıklı vestiyer nişi, sürme kapaklı dolap içinde katlanır raflı çamaşır/kurutma kulesi nişi, tozsuz temizlik sağlayan merkezi vakum (süpürge) sistemi ve mutfakta ışıklı kahve istasyonu nişi."}, {"img_key": "lux6", "badge": "DAİRE İÇİ & BLOK GİRİŞİ ÖZEL NİŞLER — 2", "title": "Gömme Işıklı Duş Nişleri, Özel Giyinme Odası & Pati Yıkama Nişi", "desc": "60×120 porselen banyolarda gizli LED ışıklı gömme şampuanlık nişleri, valiz bölmeli aydınlatmalı ebeveyn giyinme odası; ayrıca her blok giriş rüzgarlığında evcil hayvanlar için özel pati yıkama nişi ve izole evcil hayvan parkı."}];
+    const IMG_DATA = {"1": "img/01.jpg", "2": "img/02.jpg", "3": "img/03.jpg", "4": "img/04.jpg", "5": "img/05.jpg", "6": "img/06.jpg", "7": "img/07.jpg", "8": "img/08.jpg", "9": "img/09.jpg", "sv": "img/sv.jpg", "lux1": "img/lux01.jpg", "lux2": "img/lux02.jpg", "lux3": "img/lux03.jpg", "lux4": "img/lux04.jpg", "lux5": "img/lux05.jpg", "lux6": "img/lux06.jpg"};
     Object.values(IMG_DATA).forEach(u => { const i = new Image(); i.src = u; });
 
-    let curIdx = 0, svActive = false, curSplit = 50, autoRaf = null, autoDir = -1;
+    let curIdx = 0, svActive = false, curSplit = 50, autoRaf = null, autoDir = -1, inCatalogOnly = false;
 
     const tabStrip = document.getElementById("tabStrip");
     SLIDES.forEach((s, idx) => {
@@ -238,6 +360,44 @@
       b.onclick = () => selectSlide(idx);
       tabStrip.appendChild(b);
     });
+
+    const catTab = document.createElement("button");
+    catTab.id = "tab_lux";
+    catTab.textContent = "⭐ 10- Lüks Özellikler & Nişler Listesi";
+    catTab.className = "tab lux";
+    catTab.onclick = () => openCatalogView();
+    tabStrip.appendChild(catTab);
+
+    // Populate Luxury Features & Niches Grid
+    const catGrid = document.getElementById("catalogGrid");
+    LUX_ITEMS.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = "lux-card";
+      const src = IMG_DATA[item.img_key];
+      card.innerHTML = `
+        <div class="lux-img-box" onclick="openLB(${idx})">
+          <img src="${src}" alt="${item.title}" loading="lazy" />
+          <span class="lux-zoom-hint">🔍 Büyütmek İçin Tıklayın</span>
+        </div>
+        <div class="lux-body">
+          <div class="lux-badge">${String(idx + 1).padStart(2, "0")} • ${item.badge}</div>
+          <h3 class="lux-title">${item.title}</h3>
+          <p class="lux-desc">${item.desc}</p>
+        </div>
+      `;
+      catGrid.appendChild(card);
+    });
+
+    function openLB(idx) {
+      const item = LUX_ITEMS[idx];
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbImg").src = IMG_DATA[item.img_key];
+      document.getElementById("lbDesc").textContent = item.desc;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLB() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
 
     document.getElementById("xrayBase").src = IMG_DATA["1"];
     document.getElementById("xrayTop").src = IMG_DATA["3"];
@@ -261,8 +421,24 @@
       autoRaf = requestAnimationFrame(stepAnim);
     }
 
+    function openCatalogView() {
+      stopAuto();
+      inCatalogOnly = true;
+      SLIDES.forEach((item, i) => {
+        const b = document.getElementById("tab_" + i);
+        b.className = "tab" + (item.id === 3 ? " xray" : "");
+      });
+      catTab.className = "tab lux active";
+      document.getElementById("slideWorkspace").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function selectSlide(idx) {
       stopAuto();
+      inCatalogOnly = false;
+      document.getElementById("slideWorkspace").classList.remove("hidden");
+      catTab.className = "tab lux";
+
       curIdx = (idx + SLIDES.length) % SLIDES.length;
       svActive = false;
       const s = SLIDES[curIdx];
@@ -309,9 +485,25 @@
         document.getElementById("normalWrap").classList.remove("hidden");
         document.getElementById("mainImg").src = imgSrc;
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function step(d) { selectSlide(curIdx + d); }
+    function step(d) {
+      if (inCatalogOnly) {
+        selectSlide(d > 0 ? 0 : SLIDES.length - 1);
+        return;
+      }
+      if (curIdx === SLIDES.length - 1 && d === 1) {
+        openCatalogView();
+        return;
+      }
+      if (curIdx === 0 && d === -1) {
+        openCatalogView();
+        return;
+      }
+      selectSlide(curIdx + d);
+    }
+
     function toggleSV() {
       svActive = !svActive;
       document.getElementById("mainImg").src = svActive ? IMG_DATA["sv"] : IMG_DATA["2"];
@@ -355,11 +547,16 @@
     }
 
     window.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight") step(1);
+      if (e.key === "Escape") closeLB();
+      else if (e.key === "ArrowRight") step(1);
       else if (e.key === "ArrowLeft") step(-1);
     });
 
-    selectSlide(0);
+    if (window.location.hash === "#ozellikler") {
+      openCatalogView();
+    } else {
+      selectSlide(0);
+    }
   </script>
 </body>
 </html>
